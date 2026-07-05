@@ -1,0 +1,32 @@
+footer {
+    background-color: #2491ff;
+    padding: 15px 20px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    width: 100%;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    
+}
+
+.left-footer, .right-footer{
+    display: flex;
+    color: #ffffff;
+    gap: 15px;
+    align-items: center;
+}
+
+.right-footer a {
+    color: #ffffff;
+    text-decoration: underline;
+    margin: 0 10px;
+}
+
+@media (max-width: 600px) {
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

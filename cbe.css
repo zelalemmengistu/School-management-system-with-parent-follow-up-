@@ -1,0 +1,181 @@
+/* =========================================
+   CBE BRAND IDENTITY & PREMIUM STYLING
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+    --cbe-purple: #4A148C;
+    --cbe-purple-light: #7B1FA2;
+    --cbe-gold: #FFD600;
+    --cbe-gold-hover: #FFEE58;
+    --dark-bg: #0F172A;
+    --terminal-green: #00FF41;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at center, #1E1B4B 0%, #0F172A 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* The Device Frame */
+.ussd-container {
+    width: 360px;
+    height: 720px;
+    background: #000;
+    border: 12px solid #1E293B;
+    border-radius: 50px;
+    position: relative;
+    box-shadow: 0 0 0 2px #334155, 0 50px 100px -20px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Phone Speaker & Camera Simulation */
+.ussd-container::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 5px;
+    background: #334155;
+    border-radius: 10px;
+}
+
+/* USSD Matrix Screen */
+.ussd-screen {
+    flex: 1;
+    padding: 60px 30px 40px;
+    display: none;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.ussd-screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ussd-header {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cbe-gold);
+    font-size: 0.9rem;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 214, 0, 0.2);
+}
+
+.line {
+    font-family: 'Roboto Mono', monospace;
+    color: var(--terminal-green);
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    line-height: 1.6;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+}
+
+input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--terminal-green);
+    color: var(--terminal-green);
+    width: 100%;
+    padding: 12px 0;
+    font-size: 1.1rem;
+    font-family: 'Roboto Mono', monospace;
+    margin: 20px 0;
+    outline: none;
+}
+
+.ussd-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 12px;
+}
+
+.ussd-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--terminal-green);
+    background: rgba(0, 255, 65, 0.05);
+    color: var(--terminal-green);
+}
+
+.ussd-btn:hover {
+    background: var(--terminal-green);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+}
+
+.ussd-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Success State Specifics */
+#success {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--terminal-green);
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
+}
+
+#refDisplay {
+    background: rgba(255, 214, 0, 0.1);
+    padding: 10px;
+    border-radius: 4px;
+    color: var(--cbe-gold);
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* Hide spin buttons */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type=number] {
+    -moz-appearance: textfield;
+}

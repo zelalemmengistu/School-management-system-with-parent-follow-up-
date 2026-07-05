@@ -1,0 +1,197 @@
+/* 
+   Responsive Core CSS 
+   Unified grid/flex system and responsive utilities for DMUBC Clearance 
+*/
+
+:root {
+    --mobile-breakpoint: 768px;
+    --tablet-breakpoint: 1024px;
+}
+
+/* --- Layout Helpers --- */
+.container-responsive {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.flex-stack {
+    display: flex;
+    flex-direction: row;
+}
+
+@media (max-width: 768px) {
+    .flex-stack {
+        flex-direction: column !important;
+    }
+    
+    .hide-on-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) {
+    .show-on-mobile {
+        display: none !important;
+    }
+}
+
+/* --- Sidebar & Navigation Refinements --- */
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1200;
+    width: 55px;
+    height: 55px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: var(--transition);
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: white;
+    transition: var(--transition);
+}
+
+.hamburger::before { top: -8px; }
+.hamburger::after { bottom: -8px; }
+
+.sidebar-toggle.active {
+    background: var(--danger-color);
+    transform: rotate(90deg);
+}
+
+.sidebar-toggle.active .hamburger { background: transparent; }
+.sidebar-toggle.active .hamburger::before { transform: rotate(45deg); top: 0; }
+.sidebar-toggle.active .hamburger::after { transform: rotate(-45deg); bottom: 0; }
+
+@media (max-width: 1024px) {
+    .sidebar span, .sidebar .sidebar-title, .sidebar h2, .sidebar h3, .sidebar hr {
+        display: none !important;
+    }
+    .sidebar a {
+        justify-content: center !important;
+        padding: 1.2rem 0 !important;
+        font-size: 1.8rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px !important;
+        display: block !important;
+        z-index: 2000;
+    }
+    .sidebar.active {
+        transform: translateX(0);
+        box-shadow: 10px 0 30px rgba(0,0,0,0.3);
+    }
+    .sidebar.active span, .sidebar.active .sidebar-title, .sidebar.active h2, .sidebar.active h3, .sidebar.active hr {
+        display: inline-block !important;
+    }
+    .sidebar.active a {
+        justify-content: flex-start !important;
+        padding: 1rem 1.5rem !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* --- Table & Card Fluidity --- */
+@media (max-width: 600px) {
+    .card, .container, .main_content, .dashboard-area {
+        padding: 10px !important;
+        margin: 5px !important;
+    }
+    .welcome-text h1 {
+        font-size: 1.25rem !important;
+    }
+}
+
+/* --- Responsive Tables --- */
+.table-responsive {
+    width: 100%;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+    min-width: 600px; /* Force scroll on very small screens if needed */
+}
+
+/* Alternative: Stacked Table for mobile */
+@media (max-width: 600px) {
+    .table-stacked thead {
+        display: none;
+    }
+    
+    .table-stacked tr {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 10px;
+        background: #fff;
+    }
+    
+    .table-stacked td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 5px;
+        border: none;
+        text-align: right;
+    }
+    
+    .table-stacked td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+        color: var(--primary-color, #4361ee);
+    }
+}
+
+/* --- Form Improvements --- */
+.form-control-responsive {
+    width: 100%;
+    max-width: 100%;
+}
+
+input, select, textarea {
+    max-width: 100%;
+}
+
+/* --- Touch Targets --- */
+a, button, .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,285 @@
+/* Modern Dashboard CSS */
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #0099ff;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --bg-light: #f4f7f6;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-light);
+    margin: 0;
+    display: flex;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 260px;
+    background: var(--primary-color);
+    height: 100vh;
+    color: white;
+    position: fixed;
+    padding: 20px;
+    box-shadow: 4px 0 10px rgba(0, 72, 255, 0.1);
+    transition: transform 0.3s ease;
+    z-index: 1001;
+}
+
+
+
+.profile-section {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 20px;
+}
+.profile-avatar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+#your{
+    border-radius: 50%;
+    background: rgb(10, 238, 75);
+    padding: 20px;
+    border: 1px solid #ffffff;
+}
+
+.profile-section h3 { font-size: 1.1em; margin-top: 10px; }
+
+.nav-link {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+}
+
+.nav-link:hover { 
+  background: rgba(255,255,255,0.1); 
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+
+  }
+
+/* Main Content Area */
+.main-content {
+    margin-left: 260px;
+    padding: 30px;
+    width: calc(100% - 260px);
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+
+
+/* Glassmorphism Cards */
+.card {
+    background: var(--glass-bg);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    margin-bottom: 25px;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Progress Stepper */
+.stepper {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0;
+    position: relative;
+}
+
+.step {
+    text-align: center;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.step::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    background: #ddd;
+    z-index: -1;
+}
+
+.step:last-child::before { display: none; }
+
+.step-circle {
+    width: 35px;
+    height: 35px;
+    background: #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    color: white;
+    font-weight: bold;
+}
+
+.step.active .step-circle { background: var(--accent-color); }
+.step.completed .step-circle { background: var(--success-color); }
+
+@media (max-width: 600px) {
+    .stepper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .step::before {
+        left: 17px;
+        top: 35px;
+        width: 3px;
+        height: 100%;
+    }
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .step-circle {
+        margin: 0;
+    }
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th { background: #f8f9fa; padding: 12px; text-align: left; color: var(--primary-color); }
+td { padding: 12px; border-bottom: 1px solid #eee; }
+
+/* Buttons */
+.btn {
+    background: var(--accent-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    border: none;
+    display: inline-block;
+}
+
+.btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.in-progress { background: #e3f2fd; color: #1976d2; }
+.approved { background: #e8f5e9; color: #2e7d32; }
+
+/* Debt Notification Specific Styling */
+.debt-container {
+    border-left: 5px solid var(--danger-color) !important;
+    background: #fffafa !important;
+}
+
+.debt-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.debt-icon {
+    font-size: 2em;
+    background: #ffdada;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.debt-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+}
+
+.debt-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.office-name {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1em;
+}
+
+.debt-reason {
+    font-size: 0.85em;
+    color: #888;
+}
+
+.debt-amount {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.amount {
+    font-weight: bold;
+    color: var(--danger-color);
+    font-size: 1.1em;
+}
+
+.btn-pay:hover {
+    background: #219150 !important;
+}
+
+.btn-pay { background: var(--success-color) !important; }
+.btn-finalize { background: var(--success-color) !important; width: 100%; border: none; cursor: pointer; }
+.btn-resubmit { background: var(--danger-color) !important; width: 100%; text-align: center; border: none; cursor: pointer; }
+.btn-small { font-size: 0.7em; padding: 5px 10px; }
+.btn-resubmit-office { background: var(--danger-color) !important; }
+
+.dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+
+.debt-notification { border-left: 5px solid var(--danger-color) !important; background: #fff5f5 !important; }
+.debt-title { color: var(--danger-color); }
+
+.status-dot.status-approved { background: var(--success-color); }
+.status-dot.status-rejected { background: var(--danger-color); }
+.status-dot.status-pending { background: var(--warning-color); }
+
+.status-text.status-approved { color: var(--success-color); font-weight: bold; }
+.status-text.status-rejected { color: var(--danger-color); font-weight: bold; }
+.status-text.status-pending { color: var(--warning-color); font-weight: bold; }
+
+@media (max-width: 768px) {
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+}

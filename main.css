@@ -1,0 +1,322 @@
+nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 70px;
+  background: linear-gradient(120deg, rgb(2, 177, 246), rgb(9, 157, 249));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.left-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-left: 20px;
+}
+
+.logo img {
+  width: 50px;
+  height: 50px;
+}
+
+.title .title-description {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 600px) {
+  .title .title-description {
+    font-size: 14px;
+  }
+
+  .left-nav {
+    margin-left: 10px;
+  }
+}
+
+.right-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  margin-right: 20px;
+}
+
+.login-container a,
+.logout-container a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: #04ff04;
+}
+
+/* Login Form Styles */
+.form-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  margin-top: 100px;
+}
+
+@media (max-width: 600px) {
+  .form-container {
+    margin-top: 80px;
+    padding: 10px;
+  }
+
+  form {
+    padding: 20px;
+  }
+}
+
+.login-form {
+  background: linear-gradient(90deg, hsl(200, 100%, 50%), hsl(150, 95%, 50%));
+  width: 100%;
+  max-width: 420px;
+  height: 400px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.login-form h2 {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 55px;
+  color: #ffffff;
+}
+
+.login-form h2 img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  text-align: center;
+  border: 2px solid #ffffff;
+
+}
+
+.login-form input,
+.login-form select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 25px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  outline: 0px;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 12px;
+  background: hsl(204, 100%, 51%);
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-form button:hover {
+  background: hsl(204, 100%, 41%);
+}
+
+.forgot-link {
+  text-decoration: none;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* Workflow Section Styles */
+.workflow-section {
+  padding: 80px 20px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.workflow-header {
+  margin-bottom: 50px;
+}
+
+.workflow-header h2 {
+  font-size: 36px;
+  color: #1e293b;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.workflow-header p {
+  font-size: 18px;
+  color: #64748b;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.workflow-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.workflow-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  width: 250px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+}
+
+.workflow-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(2, 177, 246, 0.15);
+  border-color: rgba(2, 177, 246, 0.3);
+}
+
+.workflow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, rgb(2, 177, 246), rgb(9, 157, 249));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  transform-origin: left;
+}
+
+.workflow-card:hover::before {
+  transform: scaleX(1);
+}
+
+.icon-wrapper {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 25px;
+  background: linear-gradient(135deg, rgba(2, 177, 246, 0.1), rgba(9, 157, 249, 0.1));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: rgb(2, 177, 246);
+  transition: all 0.3s ease;
+}
+
+.workflow-card:hover .icon-wrapper {
+  background: linear-gradient(135deg, rgb(2, 177, 246), rgb(9, 157, 249));
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.workflow-card h3 {
+  font-size: 22px;
+  color: #0f172a;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.workflow-card p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .workflow-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .workflow-card {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* Features Section Styles */
+.features-section {
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.features-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.features-header h2 {
+  font-size: 36px;
+  color: #1e293b;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.features-header p {
+  font-size: 18px;
+  color: #64748b;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateX(10px);
+}
+
+.feature-item i {
+  font-size: 30px;
+  color: rgb(2, 177, 246);
+  background: rgba(2, 177, 246, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  min-width: 60px;
+  text-align: center;
+}
+
+.feature-item h4 {
+  font-size: 20px;
+  color: #0f172a;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.feature-item p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}

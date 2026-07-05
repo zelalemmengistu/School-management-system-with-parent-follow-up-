@@ -1,0 +1,24 @@
+--- Table: batches ---
+id | int | NO | PRI |  | auto_increment
+department_id | int | NO | MUL |  | 
+name | varchar(50) | NO |  |  | 
+advisor_id | int | NO | MUL |  | 
+
+--- Table: students ---
+id | int | NO | PRI |  | auto_increment
+user_id | int | NO | MUL |  | 
+student_id | varchar(30) | NO | UNI |  | 
+program | enum('regular','extension') | NO |  | regular | 
+department_id | int | NO | MUL |  | 
+batch_id | int | NO | MUL |  | 
+
+--- Table: notifications ---
+id | int | NO | PRI |  | auto_increment
+user_id | int | YES | MUL |  | 
+role_target | varchar(50) | YES |  |  | 
+message | text | NO |  |  | 
+type | enum('info','success','warning','danger') | YES |  | info | 
+is_read | tinyint(1) | YES |  | 0 | 
+link | varchar(255) | YES |  |  | 
+created_at | timestamp | YES |  | CURRENT_TIMESTAMP | DEFAULT_GENERATED
+
